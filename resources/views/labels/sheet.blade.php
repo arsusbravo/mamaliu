@@ -8,7 +8,7 @@
         .bg, .label { position: absolute; width: {{ $format['label_width'] }}mm; height: {{ $format['label_height'] }}mm; }
         .label { text-align: center; color: {{ $textColor }}; }
         .logo { width: {{ $logoWidth }}mm; }
-        .name { font-weight: bold; font-size: {{ $fontSize }}pt; line-height: 1.15; width: {{ $textWidth }}mm; margin: 0 auto; padding-top: 2mm; }
+        .name { font-weight: bold; text-outline: 0.15mm {{ $textColor }}; font-size: {{ $fontSize }}pt; line-height: 1.15; width: {{ $textWidth }}mm; margin: 0 auto; padding-top: 2mm; }
         .description { font-size: {{ $descriptionSize }}pt; line-height: 1.15; width: {{ $textWidth }}mm; margin: 0 auto; padding-top: 1.5mm; }
     </style>
 </head>
