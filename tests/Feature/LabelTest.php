@@ -92,10 +92,10 @@ test('a label prints as a pdf in any known format', function (string $format) {
 
     expect($response->headers->get('Content-Type'))->toBe('application/pdf')
         ->and(substr($response->getContent(), 0, 4))->toBe('%PDF');
-})->with(['pcl12', '2x2', '2x4', '3x8', '2x7']);
+})->with(['pcl12', '2x2', '2x4', '3x8', '2x7', '4x8', '5x8']);
 
 test('the format list used by these tests matches the config', function () {
-    expect(array_keys(config('labels.formats')))->toBe(['pcl12', '2x2', '2x4', '3x8', '2x7']);
+    expect(array_keys(config('labels.formats')))->toBe(['pcl12', '2x2', '2x4', '3x8', '2x7', '4x8', '5x8']);
 });
 
 test('printing needs a known format', function () {
@@ -134,7 +134,7 @@ test('LabelSheet builds a pdf for every preset', function (string $format) {
     $pdf = LabelSheet::pdf(config('labels.formats.' . $format), 'Test label', 'some text');
 
     expect(substr($pdf, 0, 4))->toBe('%PDF');
-})->with(['pcl12', '2x2', '2x4', '3x8', '2x7']);
+})->with(['pcl12', '2x2', '2x4', '3x8', '2x7', '4x8', '5x8']);
 
 test('clients can not use the label maker', function () {
     $this->actingAs(client());
