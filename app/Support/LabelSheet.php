@@ -40,11 +40,11 @@ class LabelSheet
             $titleLength <= 40 => 13,
             default => 10,
         };
-        $fontSize = min($fontSize, max(8, (int) round($format['label_width'] / 3.5)));
+        $fontSize = min($fontSize, max(8, (int) round($format['label_width'] / 2.5)));
         $descriptionSize = max(7, (int) round($fontSize * 0.6));
 
         // Estimate the content height (logo + wrapped text) to centre it vertically
-        $logoWidth = min($format['label_width'] * 0.45, $format['label_height'] * 0.5);
+        $logoWidth = min($format['label_width'] * 0.35, $format['label_height'] * 0.4);
         $logoHeight = $showLogo ? $logoWidth * 172 / 200 : 0;
         $contentHeight = $logoHeight
             + 2 + $this->lineCount($title, $fontSize, $textWidth) * $fontSize * self::PT_TO_MM * 1.15;
